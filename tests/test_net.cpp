@@ -867,6 +867,15 @@ void test_socket() {
     for (std::uint8_t i = 1; i <= 3; ++i) CHECK(a.receive(from, buffer, sizeof buffer) == 1 && buffer[0] == i && from == to_b);
     CHECK(a.receive(from, buffer, sizeof buffer) == -1);
 
+    // A one-byte overflow must be dropped, but an exact fit is a valid datagram.
+    const std::uint8_t over[] = {7, 7, 7, 7, 7}, fit[] = {1, 2, 3, 4};
+    CHECK(b.send_to(to_a, over, sizeof over));
+    CHECK(b.send_to(to_a, fit, sizeof fit));
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    CHECK(a.receive(from, buffer, sizeof fit) == int(sizeof fit) && std::equal(fit, fit + sizeof fit, buffer));
+    CHECK(from == to_b);
+    CHECK(a.receive(from, buffer, sizeof fit) == -1);
+
     // The link gives the session only what may be the game's.
     net::UdpLink host;
     CHECK(host.host(0, error, true));
