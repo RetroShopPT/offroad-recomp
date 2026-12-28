@@ -1,3 +1,46 @@
+# Super Off Road · Ultimate Mac Edition
+
+**Já tens a aplicação no Mac?** Abre **Super Off Road Ultimate Mac Edition** e, antes de escolheres **Jogar**, clica em **Procurar atualizações…** ou prime **⌘U**. Se estiveres numa corrida, guarda o progresso e volta a abrir a aplicação.
+
+[Guia de atualização e resolução de problemas](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md) · [Projeto original de deten](https://github.com/deten/offroad-recomp)
+
+> **Disponibilidade em 28 de dezembro de 2026**  
+> A versão 1.1 (build 175) foi testada localmente. Ainda não está disponível através do catálogo público. Se a tua versão disser «Está atualizado», não precisas de repetir a instalação.
+
+## Qual é a minha versão?
+
+| O que aparece no Mac | O que fazer |
+| --- | --- |
+| Sem botão de atualização | Usa o ZIP da Ultimate Mac Edition que recebeste em privado para instalar uma versão com Sparkle. |
+| 0.17.1 com botão de atualização (build 173) | Já podes consultar o catálogo. |
+| 1.0 (build 174) ou 1.1 (build 175) | A versão da aplicação aparece no topo da janela. O número 0.17.1 identifica o motor do jogo. |
+
+No Finder, seleciona a aplicação e prime **⌘I** para consultar a versão. **Code → Download ZIP** contém o código do repositório. Para instalar a edição Mac, usa a aplicação que recebeste em privado.
+
+## Perfis gráficos da versão 1.1
+
+- **Manter** conserva as definições da edição escolhida.
+- **Original** mostra os gráficos originais.
+- **Enhanced** seleciona o pack HD.
+- **Ultimate Metal** ativa o percurso otimizado para cenas HD. Marca **CRT via Metal** se preferires o efeito de monitor de tubo em vez das cenas HD.
+
+A edição Mac destina-se a Macs com Apple Silicon e macOS 13 ou posterior. As gravações ficam em cada Mac. Este fork não distribui ROMs, packs HD nem gravações pessoais.
+
+<details>
+<summary><strong>English · Updating the Mac edition</strong></summary>
+
+Open the app and choose **Procurar atualizações…** (Check for Updates, **⌘U**) before pressing Play. If prompted, review the release notes and allow the app to relaunch. As of 28 December 2026, build 175 has been tested locally but is not on the public feed. Your current build may correctly report that it is up to date.
+
+[Update guide in English](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md#english)
+
+</details>
+
+---
+
+## Original project documentation
+
+The instructions below describe the upstream project. For Ultimate Mac Edition updates, use the guide above.
+
 # Offroad Recomp
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
