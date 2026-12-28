@@ -4,7 +4,7 @@
 
 **O Sparkle já vem na aplicação a partir da build 173.** Não precisas de instalar o Sparkle à parte, abrir ficheiros XML ou descarregar pacotes `.delta` manualmente.
 
-> **28 de dezembro de 2026** · O catálogo público ainda está vazio. Testámos localmente a passagem direta das builds 173 e 174 para a 175. Quando a atualização for disponibilizada para a tua versão, o Sparkle poderá escolher o pacote adequado.
+> **28 de dezembro de 2026** · O catálogo público ainda está vazio. Testámos a passagem direta da build 173 para a 1.2 (build 177, Sparkle 2.11.1) com um catálogo local assinado. Se tens a 173 e não aparece a 1.2, não precisas de reinstalar o Sparkle.
 
 ## Atualizar em três passos
 
@@ -42,6 +42,6 @@ Descomprime o ZIP privado e arrasta **Super Off Road Ultimate Mac Edition.app** 
 2. Choose **Procurar atualizações…** (Check for Updates, **⌘U**). Review the release notes and confirm installation if an update is offered.
 3. Let the app relaunch. Check the version and choose the same edition and region to continue your save.
 
-As of 28 December 2026, the public feed has no releases. The direct upgrades from builds 173 and 174 to 175 were tested locally. “You’re up to date” means no newer build is offered on your channel. Leave **Canal beta** unchecked for stable releases.
+As of 28 December 2026, the public feed has no releases. We tested a direct upgrade from build 173 to version 1.2 (build 177, Sparkle 2.11.1) using a signed local feed. “You’re up to date” means no newer build is offered on your channel. Leave **Canal beta** unchecked for stable releases.
 
 For builds older than 173, back up the data folder shown above and replace only the app using the private ZIP. If signature verification fails, cancel the update and keep your current copy. Never install a delta file manually.
