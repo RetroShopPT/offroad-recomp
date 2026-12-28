@@ -1,39 +1,37 @@
-# Super Off Road · Ultimate Mac Edition
+# Super Off Road · Ultimate Mac Edition 1.3
 
-**Já tens a aplicação no Mac?** Abre **Super Off Road Ultimate Mac Edition** e, antes de escolheres **Jogar**, clica em **Procurar atualizações…** ou prime **⌘U**. Se estiveres numa corrida, guarda o progresso e volta a abrir a aplicação.
+**Versão final · Build 180 · Apple Silicon · macOS 13 ou posterior**
 
-[Guia de atualização e resolução de problemas](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md) · [Projeto original de deten](https://github.com/deten/offroad-recomp)
+[Como atualizar sem perder gravações](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md) · [English](#english) · [Projeto original de deten](https://github.com/deten/offroad-recomp)
 
-> **28 de dezembro de 2026 · Versão 1.2 (build 177) testada no Mac**  
-> O catálogo público está vazio. Mesmo na build 173, «Está atualizado» significa apenas que não há uma atualização disponível nesse canal. Se já tens a 1.2 instalada, podes jogar. Se recebeste o ZIP privado da 1.2, segue o [guia de instalação manual](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md#instalação-manual-e-cópia-de-segurança).
+## Já tens o jogo?
 
-## Qual é a minha versão?
+1. Guarda o progresso. Abre a aplicação e fica no ecrã de escolha da edição.
+2. Confirma o canto superior direito. Se aparecer **v1.3 / BUILD 180**, já podes jogar.
+3. Numa versão anterior, prime **⌘U** ou escolhe **Procurar atualizações…**. O aviso do Sparkle abre o guia. A instalação desta versão usa o ZIP privado da pasta partilhada.
+4. Fecha o jogo. Faz uma cópia das gravações, descomprime o ZIP e substitui apenas a aplicação em **Aplicações**. Volta a escolher a mesma edição e região.
 
-| O que aparece no Mac | O que fazer |
+O número **0.17.1** no rodapé é a versão do motor. O botão **Code → Download ZIP** descarrega o código do repositório. A aplicação para Mac, as ROMs e os packs HD ficam fora deste repositório público.
+
+## O que muda na 1.3?
+
+O novo perfil **Arcade HD** aproxima as cores da terra e das barreiras das da máquina original. Dá mais contraste aos camiões e ajusta as sombras, a poeira, a água e a iluminação do nitro. O ecrã inicial tem uma nova ilustração e um ícone a condizer. O carregamento do contrarrelógio passa a devolver o controlo à janela em intervalos mais curtos.
+
+| Perfil | Quando escolher |
 | --- | --- |
-| Sem botão de atualização | Usa o ZIP da Ultimate Mac Edition que recebeste em privado para instalar uma versão com Sparkle. |
-| 0.17.1 com botão de atualização (build 173) | Já podes consultar o catálogo. |
-| 1.0 (174), 1.1 (175) ou 1.2 (177) | A versão da aplicação aparece no topo da janela. O número 0.17.1 identifica o motor do jogo. |
+| **Manter** | Continuar com as preferências da edição selecionada. |
+| **Original** | Ver os píxeis originais. |
+| **Enhanced** | Usar as cores normais do pack HD. |
+| **Metal** | Usar o modo anteriormente chamado Ultimate Metal. Para simular um monitor de tubo, ativa **CRT via Metal**. |
+| **Arcade HD** | Usar as cenas HD com o tratamento de cor inspirado na arcade e apresentação Metal. |
 
-No Finder, seleciona a aplicação e prime **⌘I** para consultar a versão. **Code → Download ZIP** contém o código do repositório. Para instalar a edição Mac, usa a aplicação que recebeste em privado.
+Para comparar, escolhe **Arcade · Rev. 4**, experimenta **Fandango** em **Time Trial** e volta a abrir com outro perfil. O botão **Abrir gravações** mostra a pasta da edição selecionada.
 
-## Que perfil gráfico escolher na versão 1.2?
+## English
 
-- **Manter** conserva as definições da edição escolhida.
-- **Original** mostra os gráficos originais.
-- **Enhanced** seleciona o pack HD.
-- **Ultimate Metal** ativa o percurso otimizado para cenas HD. Marca **CRT via Metal** se preferires o efeito de monitor de tubo em vez das cenas HD.
+**Ultimate Mac Edition 1.3 · Build 180** requires Apple Silicon and macOS 13 or later. Check the top right of the launcher. Press **⌘U** for the update notice, then follow the [private ZIP installation guide](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md#english). The public feed provides a notice and instructions. The Mac app is distributed privately.
 
-A edição Mac destina-se a Macs com Apple Silicon e macOS 13 ou posterior. As gravações ficam em cada Mac. Este fork não distribui ROMs, packs HD nem gravações pessoais.
-
-<details>
-<summary><strong>English · Updating the Mac edition</strong></summary>
-
-Open the app and choose **Procurar atualizações…** (Check for Updates, **⌘U**) before pressing Play. If prompted, review the release notes and allow the app to relaunch. As of 28 December 2026, version 1.2 (build 177) has been tested locally with Sparkle 2.11.1. The public feed is empty. Your current build may correctly report that it is up to date.
-
-[Update guide in English](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md#english)
-
-</details>
+Choose **Arcade HD** for cabinet-inspired track colors and HD trucks, **Enhanced** for the regular HD palette or **Original** for the original pixels. Select the same edition and region to resume your saves.
 
 ---
 
