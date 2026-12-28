@@ -3738,7 +3738,11 @@ void App::start_trial(std::shared_ptr<const track::BuiltTrack> drive) {
 // loading (about 2,650 frames in all). The SNES: SnesMachine::trial_frame's presses (about
 // 1,400 frames). The NES: NesMachine::trial_frame's (about 2,550). Run in batches, a fraction of a second each.
 void App::trial_loading() {
+    // Yield to the window between batches on slower hosts. Keep the 500-frame
+    // cap on fast hosts and count coin/start events in emulated frames.
+    const Uint64 deadline = SDL_GetTicksNS() + 10'000'000;
     for (int k = 0; k < 500 && trial_ == TrialStage::Loading; ++k, ++trial_frames_) {
+        if (k && k % 8 == 0 && SDL_GetTicksNS() >= deadline) break;
         bool on_line;
         if (snes_playing()) {
             on_line = snes_->trial_frame();
