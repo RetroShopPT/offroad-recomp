@@ -16,6 +16,9 @@
 #include <thread>
 #include <vector>
 
+#if defined(__APPLE__) && defined(__aarch64__) && !defined(OFFROAD_SCALAR_SCANLINE)
+#include "machine/leland/scanline_neon.h"
+#endif
 #include "core/paths.h"
 #include "present/hd_picture.h"
 #include "present/hd_scene.h"
@@ -613,9 +616,51 @@ void test_road_limits() {
     CHECK(where.x >= 0 && where.x < 1 && where.y > 25 && where.y < 43);
 }
 
+#if defined(__APPLE__) && defined(__aarch64__) && !defined(OFFROAD_SCALAR_SCANLINE)
+// Compare against the pixel formula for every scroll value, including wrap at x = 2048.
+static void test_neon_scanline() {
+    std::array<std::uint8_t, 160> fg{};
+    std::vector<std::uint8_t> prom(131072), tiles(262144);
+    std::uint32_t seed = 171;
+    auto random_byte = [&]() {
+        seed = seed * 1664525u + 1013904223u;
+        return std::uint8_t(seed >> 24);
+    };
+    for (auto& p : prom) p = random_byte();
+    for (auto& p : tiles) p = random_byte() & 7;
+    for (int scroll = 0; scroll < 65536; ++scroll) {
+        for (auto& p : fg) p = random_byte();
+        const int row = random_byte();
+        const int bits = ((row & 31) << 8) | ((row & 224) << 9);
+        const int cb = (random_byte() & 3) << 10;
+        const int pb = (random_byte() & 1) << 13;
+        const int ty = random_byte() & 7;
+        std::array<std::uint16_t, 320> got{}, expected{};
+        leland::scanline_neon(got.data(), fg.data(), prom.data(), tiles.data(), scroll, bits, cb, pb, ty);
+        for (int x = 0; x < 320; ++x) {
+            const int mx = (x + scroll) & 2047;
+            const int idx = (mx >> 3) | bits;
+            const unsigned p = prom[pb | idx];
+            const unsigned tile = p | ((idx >> 7) & 768) | cb;
+            const unsigned bg = ((p >> 5) << 3) | tiles[tile * 64 + ty * 8 + (mx & 7)];
+            const unsigned f = fg[x / 2];
+            expected[x] = std::uint16_t((bg & 63) | ((x & 1) ? ((f & 15) << 6) : ((f & 240) << 2)));
+        }
+        if (got != expected) {
+            std::printf("Scanline mismatch at scroll %d\n", scroll);
+            CHECK(got == expected);
+            return;
+        }
+    }
+}
+#endif
+
 } // namespace
 
 int hd_unit_tests() {
+#if defined(__APPLE__) && defined(__aarch64__) && !defined(OFFROAD_SCALAR_SCANLINE)
+    test_neon_scanline();
+#endif
     test_stretch();
     test_scene_remake();
     test_loose_ink();
