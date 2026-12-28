@@ -4597,7 +4597,7 @@ void App::pace_frame(Uint64 frame_start) {
         period = Uint64(1e9 / (hz * std::max(10.0, effective_speed()) / 100.0));
     } else if (settings_.frame_limit == FrameLimit::Screen) {
         if (settings_.vsync) {
-            next_frame_ns_ = 0;
+            pacer_.reset();
             return;
         }
         float hz = 60.0f;
@@ -4605,18 +4605,16 @@ void App::pace_frame(Uint64 frame_start) {
             if (m->refresh_rate > 1.0f) hz = m->refresh_rate;
         period = Uint64(1e9 / double(hz));
     } else if (settings_.vsync) {
-        next_frame_ns_ = 0;
+        pacer_.reset();
         return;
     }
     const Uint64 t = SDL_GetTicksNS();
     if (settings_.frame_limit == FrameLimit::Off) {
+        pacer_.reset();
         if (t - frame_start < period) SDL_DelayPrecise(period - (t - frame_start));
         return;
     }
-    // Deadlines a period apart, so timing errors don't add up; start over after a stall.
-    if (next_frame_ns_ == 0 || t > next_frame_ns_ + period) next_frame_ns_ = t;
-    if (t < next_frame_ns_) SDL_DelayPrecise(next_frame_ns_ - t);
-    next_frame_ns_ += period;
+    if (const auto wait = pacer_.delay(frame_start, t, period)) SDL_DelayPrecise(wait);
 }
 
 void App::render() {
