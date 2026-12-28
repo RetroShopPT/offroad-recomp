@@ -512,8 +512,10 @@ void App::pump_audio() {
         queued = 0;
     }
     if (queued == 0) {  // starting, or run dry: the latency's worth of quiet first, or it would crackle until it had caught up
-        const std::vector<float> quiet(std::size_t(kTarget) * 2, 0.0f);
-        SDL_PutAudioStreamData(audio_, quiet.data(), int(quiet.size() * sizeof(float)));
+        // Reserve stereo silence for the largest latency setting once.
+        static constexpr int max_frames = Machine::kAudioRate * std::max({kLatencyMs[0], kLatencyMs[1], kLatencyMs[2]}) / 1000;
+        static constexpr float quiet[2 * max_frames] = {};
+        SDL_PutAudioStreamData(audio_, quiet, int(2 * kTarget * sizeof(float)));
         queued = kTarget;
     }
     SDL_PutAudioStreamData(audio_, stereo_buf_.data(), int(stereo_buf_.size() * sizeof(float)));
