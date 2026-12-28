@@ -4,8 +4,8 @@
 
 [Guia de atualização e resolução de problemas](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md) · [Projeto original de deten](https://github.com/deten/offroad-recomp)
 
-> **Disponibilidade em 28 de dezembro de 2026**  
-> A versão 1.1 (build 175) foi testada localmente. Ainda não está disponível através do catálogo público. Se a tua versão disser «Está atualizado», não precisas de repetir a instalação.
+> **28 de dezembro de 2026 · Versão 1.2 (build 177) testada no Mac**  
+> O catálogo público está vazio. Mesmo na build 173, «Está atualizado» significa apenas que não há uma atualização disponível nesse canal. Se já tens a 1.2 instalada, podes jogar. Se recebeste o ZIP privado da 1.2, segue o [guia de instalação manual](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md#instalação-manual-e-cópia-de-segurança).
 
 ## Qual é a minha versão?
 
@@ -13,11 +13,11 @@
 | --- | --- |
 | Sem botão de atualização | Usa o ZIP da Ultimate Mac Edition que recebeste em privado para instalar uma versão com Sparkle. |
 | 0.17.1 com botão de atualização (build 173) | Já podes consultar o catálogo. |
-| 1.0 (build 174) ou 1.1 (build 175) | A versão da aplicação aparece no topo da janela. O número 0.17.1 identifica o motor do jogo. |
+| 1.0 (174), 1.1 (175) ou 1.2 (177) | A versão da aplicação aparece no topo da janela. O número 0.17.1 identifica o motor do jogo. |
 
 No Finder, seleciona a aplicação e prime **⌘I** para consultar a versão. **Code → Download ZIP** contém o código do repositório. Para instalar a edição Mac, usa a aplicação que recebeste em privado.
 
-## Perfis gráficos da versão 1.1
+## Que perfil gráfico escolher na versão 1.2?
 
 - **Manter** conserva as definições da edição escolhida.
 - **Original** mostra os gráficos originais.
@@ -29,7 +29,7 @@ A edição Mac destina-se a Macs com Apple Silicon e macOS 13 ou posterior. As g
 <details>
 <summary><strong>English · Updating the Mac edition</strong></summary>
 
-Open the app and choose **Procurar atualizações…** (Check for Updates, **⌘U**) before pressing Play. If prompted, review the release notes and allow the app to relaunch. As of 28 December 2026, build 175 has been tested locally but is not on the public feed. Your current build may correctly report that it is up to date.
+Open the app and choose **Procurar atualizações…** (Check for Updates, **⌘U**) before pressing Play. If prompted, review the release notes and allow the app to relaunch. As of 28 December 2026, version 1.2 (build 177) has been tested locally with Sparkle 2.11.1. The public feed is empty. Your current build may correctly report that it is up to date.
 
 [Update guide in English](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md#english)
 
