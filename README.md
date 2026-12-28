@@ -1,46 +1,43 @@
-# Atualizar para a Ultimate Mac Edition 1.3
+# Super Off Road · Ultimate Mac Edition 1.3.1
 
-**Versão final · Build 180 · 28 de dezembro de 2026**  
-[Voltar à edição Mac](https://github.com/RetroShopPT/offroad-recomp) · [English](#english)
+**Build 181 · 28 de dezembro de 2026 · Mac com Apple Silicon**  
+[Projeto](https://github.com/RetroShopPT/offroad-recomp) · [English](#english)
 
-## Recebeste o aviso do Sparkle?
+## Atualizar pelo Sparkle
 
-Estás no sítio certo. Para a versão 1.3, o Sparkle avisa e abre este guia. O ficheiro de instalação está na pasta privada que já te foi partilhada. O Sparkle vem incluído desde a build 173.
+1. Guarda a partida. Na janela inicial do jogo, escolhe **Procurar atualizações…** no menu da aplicação ou prime **⌘U**.
+2. Escolhe **Instalar atualização**. Quando o Sparkle terminar a descarga, aceita a instalação e a reabertura do jogo.
+3. Até 31 de dezembro, a primeira janela mostra uma dedicatória. Prime **Continuar** para chegar à seleção do jogo. No canto superior direito, confirma **v1.3.1 / BUILD 181**.
 
-1. **Confirma a versão** no canto superior direito da janela inicial. Se vires **v1.3 / BUILD 180**, a atualização está concluída. O número 0.17.1 no rodapé identifica o motor.
-2. **Guarda o progresso e fecha a aplicação** com **⌘Q**. Faz uma cópia da pasta de dados indicada abaixo.
-3. **Descarrega novamente o ZIP** da pasta privada. Procura **Super-Off-Road-Ultimate-Mac-1.3-180-arm64.zip**. Descomprime o novo ficheiro.
-4. **Arrasta Super Off Road Ultimate Mac Edition.app para Aplicações** e escolhe **Substituir**. Conserva a pasta de dados.
-5. **Abre a aplicação em Aplicações**. Confirma a build 180 e escolhe a edição e região de sempre. Experimenta **Arcade HD** ou escolhe **Manter** para conservar o perfil anterior.
+Podes rever a dedicatória no menu da aplicação em qualquer altura. O número 0.17.1 no rodapé identifica o motor.
 
-## Instalação manual e cópia de segurança
+### Compatibilidade
 
-No Finder, prime **⇧⌘G**, cola este caminho e prime Return.
+As versões estáveis 173, 174, 175, 176, 177 e 180 podem passar diretamente à 181. O Sparkle verifica a assinatura da atualização e aplica as alterações à cópia do jogo que já tens. Os ficheiros de jogo e o pacote HD ficam no Mac.
+
+O canal estável pode verificar as atualizações automaticamente. Para isso, ativa **Procurar atualizações automaticamente** e deixa **Canal beta** desmarcado.
+
+### Se a atualização não aparecer
+
+- Se o botão abrir o guia antigo da versão 1.3, volta a verificar dentro de alguns minutos.
+- Se a aplicação foi modificada, está incompleta ou é anterior à build 173, conserva uma cópia e as gravações. Instala uma cópia original da build 180 a partir da tua pasta partilhada e volta a procurar atualizações.
+- Se a assinatura falhar, cancela e mantém a cópia anterior. O Sparkle trata dos ficheiros `.delta` automaticamente.
+- Para encontrar uma partida guardada, seleciona a mesma edição e região e escolhe **Abrir gravações**.
+
+Para fazer uma cópia de segurança, fecha o jogo com **⌘Q**. No Finder prime **⇧⌘G**, abre a pasta abaixo e copia o conteúdo para um local privado.
 
 ```text
 ~/Library/Application Support/Super Off Road HD/
 ```
 
-Copia a pasta completa para um local privado antes de substituir a aplicação. A pasta pode conter dados pessoais. A partir da versão 1.0, **Backups** guarda até cinco cópias automáticas por edição quando há dados a copiar.
-
-## Se algo correr mal
-
-| O que aconteceu | Como resolver |
-| --- | --- |
-| O Sparkle abriu esta página | Continua pelo passo 2. A instalação da 1.3 é manual. |
-| A versão continua antiga | Abre a cópia em Aplicações e confirma que descomprimiste o ZIP mais recente. |
-| Não tens o botão de atualização | Usa o ZIP privado. Não precisas de instalar o Sparkle à parte. |
-| Não tens acesso à pasta | Pede acesso a quem te disponibilizou a aplicação. |
-| As gravações não aparecem | Confirma a edição e a região. Usa **Abrir gravações** para verificar o perfil. |
-| O Mac indica um erro de assinatura ou integridade | Cancela, conserva a versão anterior e comunica a mensagem de erro. |
-
-Para receber avisos, marca **Procurar atualizações automaticamente**. Deixa **Canal beta** desmarcado para as versões estáveis. Podes consultar manualmente com **⌘U** antes de jogar.
-
 ## English
 
-**Version 1.3 · Build 180** is a private ZIP release. Sparkle opens this guide. If the launcher already shows build 180, you are done.
+**Version 1.3.1 · Build 181 · Apple silicon**
 
-1. Save your progress and quit with **⌘Q**. Back up the entire data folder shown above.
-2. Download a fresh copy of the ZIP from your shared folder. Unzip it and replace only the app in **Applications**.
-3. Open the app from Applications. Verify build 180 and select the same edition and region to find your saves. Choose **Arcade HD** to try the new look.
-4. If verification fails, cancel and keep your previous copy. Never install a delta file manually.
+1. Save your progress. In the launcher, choose **Check for Updates…** or press **⌘U**.
+2. Select **Install Update** and allow Sparkle to install and relaunch the app.
+3. Through 31 December a greeting appears first. Choose **Continue** to reach the launcher and confirm **v1.3.1 / BUILD 181**. The greeting remains available from the application menu.
+
+This signed update works directly from stable builds 173–177 and 180. Your game data, HD pack and save files remain on your Mac. To back up your progress, quit the game and copy the folder shown above.
+
+If the app is incomplete, modified or older than 173, keep a backup and start with a clean build 180 from your shared folder. Check again in Sparkle. If verification fails, cancel and keep the previous copy. Let Sparkle handle the patch files.
