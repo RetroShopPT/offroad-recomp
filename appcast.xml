@@ -3,10 +3,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 --><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>Super Off Road · Ultimate Mac Edition</title>
-    <description>Apple Silicon updates</description>
     <language>pt-PT</language>
+    <sparkle:bundleIdentifier>local.offroad.recomp.hd171</sparkle:bundleIdentifier>
+    <item>
+      <title>Ultimate Mac Edition 1.3 · Arcade HD</title>
+      <sparkle:version>180</sparkle:version>
+      <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <pubDate>Mon, 28 Dec 2026 16:00:00 +0000</pubDate>
+      <link>https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md</link>
+      <description xml:lang="pt-PT">A versão 1.3 inclui Arcade HD, novo ícone e melhorias no carregamento das pistas. Abre o guia e utiliza o ZIP da tua pasta privada. Fecha o jogo antes de substituir a aplicação. Mantém a pasta das gravações.</description>
+      <description xml:lang="en">Version 1.3 adds Arcade HD, a new icon and smoother track loading. Open the guide and use your private ZIP. Quit the game before replacing the app. Keep your save folder.</description>
+    </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: kMGL8ZaTkaRz4OvkHAbplMFJQ5ogCe9YmKabMCxb+sdm9YqB5KQv58bEkrbFTSDtOtqX8v5E62yXqF3DEGTbDg==
-length: 552
+edSignature: BTEYLXFwkahRIriZ3ApAVbOMlLebqo8wK9ry354I3C+WL6LBt1SU1HtM0JEA7HIDdZr2NF9obiSXs3RV0aCsDQ==
+length: 1477
 -->
