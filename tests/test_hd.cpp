@@ -45,6 +45,40 @@ namespace {
 
 using Pixels = std::vector<std::uint32_t>;
 
+// Exercise full vector blocks, mixed alpha fallback, clamped edges and an odd tail.
+static void test_picture_scaling() {
+    Picture pic;
+    pic.w = 35;
+    pic.h = 3;
+    pic.px.resize(105);
+    for (int i = 0; i < 105; ++i) pic.px[i] = 0xff000000u | ((i % 5) * 0x050301u);
+    pic.px[35 + 17] = 0x00ffffffu;
+    const auto levels = with_halves(pic, 1);
+    CHECK(levels.size() == 2);
+    if (levels.size() != 2) return;
+    CHECK(levels[1].px.size() == 17);
+    for (int x = 0; x < 17; ++x) {
+        const auto v = (2 * x) % 5;
+        const auto u = (v + 1) % 5;
+        const auto expected = x == 8 ? 0xbf070401u : 0xff000000u |
+            ((v + u + 1) / 2) | (((v + u) * 3 + 1) / 2 << 8) | (((v + u) * 5 + 1) / 2 << 16);
+        CHECK(levels[1].px.at(x) == expected);
+    }
+    Pixels out;
+    pic.px[36] = pic.px[2];
+    twice(pic.px, pic.w, pic.h, out);
+    CHECK(out.size() == 420);
+    auto at = [&](int x, int y) { return pic.px[std::clamp(y, 0, 2) * 35 + std::clamp(x, 0, 34)]; };
+    for (int y = 0; y < 6; ++y) {
+        for (int x = 0; x < 70; ++x) {
+            const int i = x / 2, j = y / 2, dx = x % 2 ? 1 : -1, dy = y % 2 ? 1 : -1;
+            const auto a = at(i + dx, j), b = at(i, j + dy);
+            const bool corner = a == b && a != at(i - dx, j) && b != at(i, j - dy);
+            CHECK(out.at(y * 70 + x) == (corner ? a : at(i, j)));
+        }
+    }
+}
+
 // A picture in memory and a renderer that draws to it.
 struct Screen {
     SDL_Surface* surface;
@@ -661,6 +695,7 @@ int hd_unit_tests() {
 #if defined(__APPLE__) && defined(__aarch64__) && !defined(OFFROAD_SCALAR_SCANLINE)
     test_neon_scanline();
 #endif
+    test_picture_scaling();
     test_stretch();
     test_scene_remake();
     test_loose_ink();
