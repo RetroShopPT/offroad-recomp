@@ -19,8 +19,17 @@ class PacingTests(unittest.TestCase):
         cls.root = Path(temp.name)
         cls.binary = cls.root / "pacing"
         cls.sources = Path(__file__).resolve().parent
+        cls.build("pacing.cpp", cls.binary)
+
+    @classmethod
+    def build(cls, source, binary):
         subprocess.run(["c++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
-                        "-pedantic", cls.sources / "pacing.cpp", "-o", cls.binary], check=True)
+                        "-pedantic", cls.sources / source, "-o", binary], check=True)
+
+    def test_uncapped_adapter(self):
+        binary = self.root / "test_uncapped"
+        self.build("test_uncapped.cpp", binary)
+        subprocess.run([binary], check=True)
 
     def invoke(self, args, data):
         return subprocess.run([self.binary, *args.split()], input=data,

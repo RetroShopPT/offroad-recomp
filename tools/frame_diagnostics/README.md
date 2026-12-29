@@ -59,3 +59,23 @@ The shared policy recommends three drawables when both rates are at least 90 Hz,
 The reference rate is the lower of the two supplied rates. For example, the two-period threshold is about 16.67 ms at 120 Hz and 33.33 ms at 60 Hz. The report counts intervals strictly longer than one or two periods and gives the longest consecutive run over two periods in frames. It also reports the median (midpoint for even counts), nearest-rank p95 and p99, and maximum in milliseconds. These are host intervals. A long interval alone cannot confirm a missed display refresh.
 
 For other sources, supply one unsigned integer duration in nanoseconds per line, in capture order, up to 10 million samples. Run `python3 -m unittest -v` with `c++` on your path to include the pipeline tests.
+
+## Integrate an uncapped C++17 renderer
+
+Keep [offroad_pacing.hpp](../../shared/offroad_pacing.hpp) alongside the `metal_pacing` directory under `shared/`. Add the repository root to the include path. At startup and when the screen or sync settings change, compute the desired drawable count.
+
+```cpp
+#include "shared/offroad_pacing.hpp"
+
+// Inside the renderer's configuration step
+const int depth = offroad_pacing::uncapped_depth(display_hz, vsync, low_latency);
+```
+
+Apply the result when the host can safely reconfigure its layer. Unknown or invalid refresh rates fall back to two drawables. For a separate frame cap, pass both rates to `ump_drawable_depth` directly and handle a zero result in the host.
+
+The C++17 test covers all four sync and latency combinations from 0 to 1,000 Hz in 0.01 Hz steps, plus invalid inputs. Run it through the Python suite above or on its own.
+
+```sh
+c++ -std=c++17 -O2 test_uncapped.cpp -o test_uncapped
+./test_uncapped
+```
