@@ -4,6 +4,12 @@
 
 [Guia de atualização](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md) · [English](#english) · [Projeto original de deten](https://github.com/deten/offroad-recomp)
 
+## Ultimate Collection · Super Off Road
+
+O [Studio 0.1](Studio/README.md) abre o jogo instalado no teu Mac. Escolhe entre **Arcade HD**, **CRT** e **Original**. Muda a edição no rodapé, de Arcade a Track Pak, SNES ou NES. Para procurar atualizações no jogo, abre **Menu original**.
+
+[![Super Off Road · Studio](Studio-Preview.jpg)](Studio/README.md)
+
 ## Como atualizar pelo Sparkle
 
 1. Guarda a partida. Seleciona **Abrir gravações**, fecha o jogo e faz uma cópia da pasta. Se vais testar a beta, guarda também uma cópia da aplicação estável.
