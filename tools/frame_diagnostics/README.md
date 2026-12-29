@@ -79,3 +79,27 @@ The C++17 test covers all four sync and latency combinations from 0 to 1,000 Hz 
 c++ -std=c++17 -O2 test_uncapped.cpp -o test_uncapped
 ./test_uncapped
 ```
+
+### Compare completed trials and test the optional macOS wait
+
+Run from this directory. Use a fresh profile for each trial so the log records a saved ghost.
+
+```sh
+python3 compare_ghosts.py baseline/log baseline/ghosts/track-4.ghost candidate/log candidate/ghosts/track-4.ghost
+out=$(mktemp -d)
+clang++ -std=c++17 -O1 -fsanitize=address,undefined test_mac_wait.cpp $(pkg-config --cflags --libs sdl3) -o "$out/check" && "$out/check"
+```
+
+This branch supplies an SDL3 adapter and diagnostics. In a local integration keep one
+`offroad::FrameWait` on the main thread and call `wait(window, remaining_ns, enabled)`
+in place of the existing software delay. It handles SDL fallback internally. The return
+value tells you whether a native wait fired. Never delay twice. Leave it disabled
+by default and bypass the software cap for screen-rate VSync. Test with Game Rate.
+
+Three automated Fandango trials at 100% matched the build 189 reference byte for
+byte (27,037 bytes, 6,147 frames, 145 looks, 3,028 ticks, 1:31.75). Two trials
+used SDL, including one where focus prevented native waits. Their host interval
+p99 values were 31.49 and 29.08 ms. A diagnostic build simulating focus only
+for the timer exercised over 6,000 native waits and recorded 39.05 ms p99.
+These samples cover different windows of the runs. Repeat under controlled real
+focus before drawing performance conclusions. No game data is needed for unit tests.
