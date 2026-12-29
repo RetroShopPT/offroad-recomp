@@ -1,0 +1,21 @@
+{
+  "bundle": "local.offroad.recomp.hd171",
+  "releases": [
+    {
+      "channel": "",
+      "build": "181",
+      "version": "1.3.1",
+      "minimumOS": "13.0",
+      "primary": "181-180b.delta",
+      "deltas": {"173":"181-173.delta", "174":"181-174.delta", "175":"181-175.delta", "176":"181-176.delta", "177":"181-177.delta", "180":"181-180.delta"}
+    },
+    {
+      "channel": "beta",
+      "build": "189",
+      "version": "1.4-beta.1",
+      "minimumOS": "13.0",
+      "primary": "189-181.delta",
+      "deltas": {"181":"189-181.delta"}
+    }
+  ]
+}
