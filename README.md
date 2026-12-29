@@ -6,7 +6,7 @@
 
 ## Off Road Studio
 
-O [Studio 0.2](Studio/README.md) abre o jogo já instalado no Mac. O camião salta, aterra e levanta poeira. Usa o botão da edição no rodapé para escolher entre sete edições.
+O [Studio 0.3](Studio/README.md) abre o jogo já instalado no Mac. O novo menu em pixel art mostra três camiões a disputar um salto em terra batida. Usa o botão da edição no rodapé para escolher entre sete edições.
 
 **Arcade HD** · **CRT** · **Original**
 
