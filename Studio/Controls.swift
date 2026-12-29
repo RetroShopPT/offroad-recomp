@@ -6,13 +6,10 @@ enum PadInput { case left, right, up, down, play, edition }
 extension Panel {
   func navigate(_ key: PadInput) {
     switch key {
-    case .left: select(index - 1)
-    case .right: select(index + 1)
-    case .up: pick((choice + 2) % 3)
-    case .down: pick((choice + 1) % 3)
+    case .left, .up: pick((choice + 2) % 3)
+    case .right, .down: pick((choice + 1) % 3)
     case .play: launch()
     case .edition:
-      guard game.key == "offroad" else { return }
       applyEdition((edition + 1) % editions.count)
     }
   }

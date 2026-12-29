@@ -5,7 +5,7 @@ import AppKit
 @main
 struct Probe {
   static func main() throws {
-    if Bundle.main.bundleIdentifier?.hasPrefix("pt.retroshoppt.collection.probe.") == true {
+    if Bundle.main.bundleIdentifier?.hasPrefix("pt.retroshoppt.studio.probe.") == true {
       let item = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent(
         "received.json")
       try JSONEncoder().encode(Array(CommandLine.arguments.dropFirst())).write(
@@ -18,16 +18,16 @@ struct Probe {
     }
     let url = URL(fileURLWithPath: CommandLine.arguments[1]).standardizedFileURL
     let config = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[2]))
-    let games = try JSONDecoder().decode([Game].self, from: config)
+    let game = try JSONDecoder().decode(Game.self, from: config)
     let received = url.deletingLastPathComponent().appendingPathComponent("received.json")
     guard let id = Bundle(url: url)?.bundleIdentifier,
-      id.hasPrefix("pt.retroshoppt.collection.probe.")
+      id.hasPrefix("pt.retroshoppt.studio.probe.")
     else { exit(2) }
     let app = NSApplication.shared
     app.setActivationPolicy(.prohibited)
-    var cases = games.prefix(3).flatMap { game in (0...2).map { game.arguments($0) } }
-    for i in 0...6 {
-      for j in 0...2 { cases.append(games[3].arguments(j, edition: i)) }
+    var cases = (0...2).map { game.arguments($0) }
+    for i in 1...6 {
+      for j in 0...2 { cases.append(game.arguments(j, edition: i)) }
     }
     cases.append([])
     cases.append(["--probe", "Caminho com espaços / 2×"])
@@ -36,7 +36,7 @@ struct Probe {
         try FileManager.default.removeItem(at: received)
       }
       var completed = false
-      openGame(url, arguments: args) { child, error in
+      openGame(url, arguments: args, activate: false) { child, error in
         DispatchQueue.main.async {
           guard child?.bundleIdentifier == id, error == nil else {
             print(

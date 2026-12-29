@@ -1,0 +1,39 @@
+{
+  "key": "offroad",
+  "name": "Super Off Road",
+  "bundle": "local.offroad.recomp.hd171",
+  "app": "Super Off Road Ultimate Mac Edition.app",
+  "support": "Super Off Road HD",
+  "profiles": [
+    {
+      "label": "Arcade HD",
+      "symbol": "bolt.fill",
+      "args": [
+        "--edition-index",
+        "0",
+        "5"
+      ],
+      "detail": "Arcade HD  ·  Cenários em alta definição"
+    },
+    {
+      "label": "CRT",
+      "symbol": "tv",
+      "args": [
+        "--edition-index",
+        "0",
+        "4"
+      ],
+      "detail": "Metal  ·  Efeito de ecrã CRT"
+    },
+    {
+      "label": "Original",
+      "symbol": "square.grid.3x3.fill",
+      "args": [
+        "--edition-index",
+        "0",
+        "1"
+      ],
+      "detail": "Gráficos de origem"
+    }
+  ]
+}
