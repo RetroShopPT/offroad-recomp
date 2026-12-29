@@ -1,0 +1,44 @@
+# Frame timing diagnostics
+
+Use these offline tools to find runs of slow frames in a completed time trial and compare elapsed time with CPU time on the rendering thread. Both tools read local captures and print JSON to standard output. Python 3.9 or later is sufficient.
+
+## Try it with synthetic data
+
+From this directory, run the tests and print a sample report.
+
+```sh
+python3 -m unittest -v
+python3 -c 'from test_report import trial; import json; print(json.dumps(trial(), indent=2))'
+```
+
+The example spends 111 ms in the slowest interval. The thread uses 1.1 ms of CPU time. Most elapsed time is in the flush phase, so the first place to investigate is waiting during command submission.
+
+## Analyze a local capture
+
+Use one uninterrupted time trial per log. These tools require a diagnostic build that records frame phases and presentation clocks. The CPU report additionally requires a thread clock trace. The scripts do not instrument a game or collect data in the background.
+
+```sh
+python3 stutters.py race.log data/frame-phases.csv
+python3 thread_report.py race.log data --top 5
+```
+
+The log must contain one race start, one saved ghost marker and one monotonic clock sample for each group of 240 presentation intervals. The parser drops the group containing the start and the incomplete group at the finish. It checks each retained group boundary against the recorded clock within one millisecond.
+
+The phase CSV uses nanoseconds. Each row begins with a monotonic frame timestamp. The following phase columns hold durations. The final flag is 1 while racing. Older captures may omit the flush column for the first command.
+
+```text
+start_ns,events_ns,simulation_ns,upkeep_ns,draw_ns,flush_ns,present_ns,racing
+```
+
+The optional data/frame-thread.csv matches rows by their exact frame timestamp. Its remaining columns are cumulative CPU timestamps for the same thread, taken at each phase boundary. A missing reading uses -1.
+
+```text
+start_ns,thread_start_ns,thread_events_ns,thread_simulation_ns,thread_upkeep_ns,thread_draw_ns,thread_flush_ns,thread_present_ns
+```
+
+## Read the results
+
+- The first report gives nearest-rank percentiles across all retained intervals. Consecutive slow intervals form one episode at each threshold. The longest episode is the one with the greatest total elapsed time.
+- Submission combines flush and present for comparisons across layouts. The CPU report shows those phases separately.
+- The second report ranks individual intervals by elapsed time. The difference between elapsed time and thread CPU time includes waits, preemption and time spent on work delegated to other threads. These measurements cannot isolate GPU time or identify a stall's cause on their own.
+- Samples with missing CPU data remain in the elapsed ranking. The report excludes them from both sets of comparable totals.
