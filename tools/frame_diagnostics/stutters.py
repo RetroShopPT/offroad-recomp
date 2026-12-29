@@ -114,9 +114,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
     parser.add_argument("phases", type=Path)
+    parser.add_argument("--intervals-ns", action="store_true",
+                        help="emit one validated host interval per line for the pacing tool")
     args = parser.parse_args()
     try:
         with args.phases.open(newline="") as stream:
-            print(json.dumps(report(args.log.read_text(), stream), indent=2))
+            log = args.log.read_text()
+            if args.intervals_ns:
+                # Validate the entire race before emitting any part of it.
+                intervals, _ = read_trace(log, stream)
+                for _, phases in intervals:
+                    print(sum(phases))
+            else:
+                print(json.dumps(report(log, stream), indent=2))
     except (OSError, ValueError, csv.Error) as error:
         parser.error(str(error))

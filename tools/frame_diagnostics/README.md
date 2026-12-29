@@ -42,3 +42,20 @@ start_ns,thread_start_ns,thread_events_ns,thread_simulation_ns,thread_upkeep_ns,
 - Submission combines flush and present for comparisons across layouts. The CPU report shows those phases separately.
 - The second report ranks individual intervals by elapsed time. The difference between elapsed time and thread CPU time includes waits, preemption and time spent on work delegated to other threads. These measurements cannot isolate GPU time or identify a stall's cause on their own.
 - Samples with missing CPU data remain in the elapsed ranking. The report excludes them from both sets of comparable totals.
+
+## Check the Metal queue policy offline
+
+For an optional third report, use a C++17 compiler and the [shared policy](../../shared/metal_pacing/ump.h). It works without a Metal device. From this directory, compile the tool and pipe in a validated time trial.
+
+```sh
+c++ -std=c++17 -O2 pacing.cpp -o pacing
+python3 stutters.py race.log data/frame-phases.csv --intervals-ns | ./pacing 120 120 1 0 3
+```
+
+The example checks a 120 Hz screen, a 120 Hz request, vertical sync on, low latency off and a logged queue depth of three. Pass the screen rate twice when uncapped. Omit the last argument if the capture has no depth reading. Use a single capture with constant settings.
+
+The shared policy recommends three drawables when both rates are at least 90 Hz, sync is on and low latency is off. Other valid settings select two. When a logged depth is supplied, `matches_policy` compares that value to the recommendation. The tool never changes the renderer or the simulation clock.
+
+The reference rate is the lower of the two supplied rates. For example, the two-period threshold is about 16.67 ms at 120 Hz and 33.33 ms at 60 Hz. The report counts intervals strictly longer than one or two periods and gives the longest consecutive run over two periods in frames. It also reports the median (midpoint for even counts), nearest-rank p95 and p99, and maximum in milliseconds. These are host intervals. A long interval alone cannot confirm a missed display refresh.
+
+For other sources, supply one unsigned integer duration in nanoseconds per line, in capture order, up to 10 million samples. Run `python3 -m unittest -v` with `c++` on your path to include the pipeline tests.
