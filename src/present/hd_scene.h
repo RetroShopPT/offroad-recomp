@@ -164,6 +164,7 @@ private:
     SDL_Texture* text_ = nullptr;
     bool has_text_ = false;
     SDL_Rect text_at_{};               // where it goes, in the game's pixels
+    std::vector<std::uint32_t> upload_pixels_;  // reused after each padded upload
     std::vector<std::uint32_t> ink_;   // what it was made from
     // The lap board and the track's name: which are on the screen, and their pictures, made
     // for one size and one set of colours.

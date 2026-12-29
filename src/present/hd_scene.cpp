@@ -14,6 +14,7 @@
 #include <system_error>
 #include <thread>
 
+#include "present/hd_edges.h"
 #include "present/hd_picture.h"
 
 namespace offroad {
@@ -1240,29 +1241,6 @@ std::vector<std::uint8_t> find_specks(const HdScenes::Frame& f, const std::vecto
     return specks;
 }
 
-// Gives the clear pixels beside a picture its colour, clear as they stay: enlarged, its edge
-// would be mixed with theirs, which is black.
-void spread_colour(std::vector<std::uint32_t>& px, int w, int h) {
-    const std::vector<std::uint32_t> from = px;
-    auto solid = [&](int x, int y) {
-        const std::uint32_t c = x < 0 || y < 0 || x >= w || y >= h ? 0 : from[std::size_t(y) * std::size_t(w) + std::size_t(x)];
-        return c >> 24 ? c : 0;
-    };
-    for (int y = 0; y < h; ++y)
-        for (int x = 0; x < w; ++x) {
-            std::uint32_t& c = px[std::size_t(y) * std::size_t(w) + std::size_t(x)];
-            if (c >> 24) continue;
-            std::uint32_t n = 0, sum[3] = {};
-            for (const std::uint32_t q : {solid(x - 1, y), solid(x + 1, y), solid(x, y - 1), solid(x, y + 1), solid(x - 1, y - 1),
-                                          solid(x + 1, y - 1), solid(x - 1, y + 1), solid(x + 1, y + 1)}) {
-                if (!q) continue;
-                ++n;
-                for (int i = 0; i < 3; ++i) sum[i] += q >> (i * 8) & 255;
-            }
-            if (n) c = (sum[2] / n) << 16 | (sum[1] / n) << 8 | sum[0] / n;
-        }
-}
-
 // A flag on a pole, `t` seconds into its flutter, bent to the right by `lean` (-1 to 1), as
 // the flags are when a truck runs into them.
 Mesh make_flag(V3 colour, float height, float lean, float t) {
@@ -1671,7 +1649,7 @@ bool HdScenes::draw(SDL_Renderer* r, const Frame& shown, const SDL_FRect& dst, c
             if (p.px.empty()) return;
             if (adjust)
                 for (std::uint32_t& c : p.px) c = tune(c);
-            if (scaled) spread_colour(p.px, p.w, p.h);
+            if (scaled) hd_edges::spread_colour(p.px, p.w, p.h);
         };
         if (!todo.empty() && (scaled || adjust))
             crew_->share(int(todo.size()) * 2, [&](int i) {
@@ -1693,14 +1671,8 @@ bool HdScenes::draw(SDL_Renderer* r, const Frame& shown, const SDL_FRect& dst, c
             }
             const SDL_Rect at{0, 0, w, h};
             if (pad) {
-                std::vector<std::uint32_t> px(std::size_t(w) * std::size_t(h));
-                for (int y = 0; y < h; ++y) {
-                    const std::uint32_t* from = &p.px[std::size_t(std::min(y, p.h - 1)) * std::size_t(p.w)];
-                    std::uint32_t* to = &px[std::size_t(y) * std::size_t(w)];
-                    std::copy(from, from + p.w, to);
-                    to[p.w] = from[p.w - 1];
-                }
-                SDL_UpdateTexture(q.tex, &at, px.data(), w * 4);
+                hd_edges::pad(upload_pixels_, p.px.data(), p.w, p.h);
+                SDL_UpdateTexture(q.tex, &at, upload_pixels_.data(), w * 4);
             } else {
                 SDL_UpdateTexture(q.tex, &at, p.px.data(), w * 4);
             }
