@@ -302,3 +302,38 @@ func drawAction(_ p: Pixel, _ t: Double, _ u: Double, _ boost: Double) {
     }
   }
 }
+
+// The illustrated HD backdrop extends the stadium with a desert skyline.
+// Cache it alongside the original stands, before drawing any racers.
+func drawHorizon(_ p: Pixel) {
+  for (row, color) in [0x9b3651, 0xe3503e, 0xff7840, 0xffa435, 0xffd05e, 0xffdf82].enumerated() {
+    p.rect(0, row * 2, 320, 2, color)
+  }
+  for y in 2...12 {
+    let radius = Int(sqrt(Double(64 - (10 - y) * (10 - y))))
+    p.rect(254 - radius, y, 2 * radius + 1, 1, 0xfff5ba)
+  }
+  p.rect(247, 6, 16, 1, 0xffb35e)
+  p.rect(246, 9, 16, 1, 0xffb35e)
+  p.poly(
+    [
+      0, 13, 0, 9, 150, 9, 161, 7, 169, 4, 179, 4, 181, 9, 199, 10, 208, 6, 212, 6, 214, 3,
+      218, 3, 218, 6, 222, 6, 223, 10, 231, 9, 239, 8, 246, 11, 266, 10, 276, 6, 284, 7, 289, 3,
+      305, 3,
+      306, 7, 319, 11, 319, 13,
+    ], 0x99374a)
+  p.poly(
+    [
+      0, 14, 0, 10, 152, 10, 166, 8, 187, 12, 207, 9, 217, 11, 232, 11, 246, 13, 263, 11, 280, 8,
+      286, 11, 300, 9, 319, 9, 319, 14,
+    ], 0x4c263f)
+  p.rect(0, 14, 320, 1, 0x21182f)
+  for x in [166, 198, 231, 272, 312] {
+    p.rect(x, 5, 1, 12, 0x271934)
+    p.rect(x - 5, 4, 11, 5, 0x281832)
+    for dx in [-4, -2, 0, 2, 4] {
+      p.dot(x + dx, 5, 0xfff7ce)
+      p.dot(x + dx, 7, 0xffd36a)
+    }
+  }
+}
