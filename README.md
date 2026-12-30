@@ -11,6 +11,12 @@
 
 Podes rever a dedicatória no menu da aplicação em qualquer altura. O número 0.17.1 no rodapé identifica o motor.
 
+### Experimentar a 1.4 Beta 2 · build 190
+
+Se tens a **181** ou a **189** original, guarda uma cópia da aplicação, ativa **Canal beta** na janela inicial e prime **⌘U**. Confirma **1.4 Beta 2 (190)** antes de instalar. Esta versão usa NEON para os contornos dos carros e sombras em Arcade HD. O VSync continua ativo por predefinição.
+
+O Sparkle escolhe o ficheiro adequado à tua versão. Não abras os ficheiros `.delta` manualmente. Desativar a opção beta não repõe a 181. Para regressar à versão estável, fecha o jogo e abre a cópia da 181 que guardaste.
+
 ### Compatibilidade
 
 As versões estáveis 173, 174, 175, 176, 177 e 180 podem passar diretamente à 181. O Sparkle verifica a assinatura da atualização e aplica as alterações à cópia do jogo que já tens. Os ficheiros de jogo e o pacote HD ficam no Mac.
@@ -31,6 +37,8 @@ Para fazer uma cópia de segurança, fecha o jogo com **⌘Q**. No Finder prime 
 ```
 
 ## English
+
+**Optional 1.4 Beta 2 (190)** is available for original builds 181 and 189. Keep a backup of the app, enable **Canal beta**, press **⌘U** and confirm build 190. Turning the option off does not roll back an installed update. Restore the saved 181 app to return to stable.
 
 **Version 1.3.1 · Build 181 · Apple silicon**
 
