@@ -23,7 +23,7 @@ With Node.js 18+ on the PATH, point `--verify-bundle` at a trusted, previously i
 ```sh
 app="/Applications/Super Off Road Ultimate Mac Edition.app"
 python3 -B tools/sparkle/check_catalog.py "$tmp/appcast.xml" --verify-bundle "$app"
-python3 -B tools/sparkle/check_catalog.py "$tmp/appcast.xml" --verify-bundle "$app" --payload "$patches/189-181.delta"
+python3 -B tools/sparkle/check_catalog.py "$tmp/appcast.xml" --verify-bundle "$app" --payload "$patches/190-181.delta" --payload "$patches/190-189.delta"
 python3 -B tools/sparkle/check_catalog.py "$tmp/appcast.xml" --verify-bundle "$app" --payload-dir "$patches" --tree "$tmp/tree.json"
 ```
 

@@ -11,11 +11,11 @@
     },
     {
       "channel": "beta",
-      "build": "189",
-      "version": "1.4-beta.1",
+      "build": "190",
+      "version": "1.4-beta.2",
       "minimumOS": "13.0",
-      "primary": "189-181.delta",
-      "deltas": {"181":"189-181.delta"}
+      "primary": "190-181.delta",
+      "deltas": {"181":"190-181.delta", "189":"190-189.delta"}
     }
   ]
 }

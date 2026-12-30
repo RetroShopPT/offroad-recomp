@@ -103,3 +103,37 @@ p99 values were 31.49 and 29.08 ms. A diagnostic build simulating focus only
 for the timer exercised over 6,000 native waits and recorded 39.05 ms p99.
 These samples cover different windows of the runs. Repeat under controlled real
 focus before drawing performance conclusions. No game data is needed for unit tests.
+
+### Build 190 · Arcade HD
+
+Use a fresh profile for each trial, 100% speed, a 960 × 720 point window,
+Metal, a 120 Hz screen and VSync. Enable both diagnostic variables above.
+For the optional timer set `video.frame_limit = game` and
+`OFFROAD_MAC_WAIT=1`. The shipped default keeps SDL. Screen Rate with
+VSync skips the extra wait entirely. The script drives the game, but the
+timer only accepts real input focus on a visible window. The focus counts
+use SDL window flags independently from scripted input.
+
+| Trial | Active frames with focus | Native waits in race | Host p99 |
+| --- | ---: | ---: | ---: |
+| Screen Rate, VSync | 2,053 / 10,824 | 0 | 17.97 ms |
+| Game Rate, SDL | 5,607 / 6,102 | 0 | 25.34 ms |
+| Game Rate, native enabled | 488 / 6,054 | 485 | 33.45 ms |
+
+Each trial completed Fandango in 1:31.75. The entire 27,037-byte ghost
+matched the archived build 189 file. All three runs had mixed focus.
+These percentiles include both focused and unfocused intervals and use
+different numbers of samples. They cannot establish a timer speedup.
+The fresh 189 control stopped before the finish record and was excluded.
+The trials used dummy audio. No display scanout latency was measured.
+
+The adapter now subtracts time spent querying focus from the remaining
+budget. The following macOS regression test uses controlled timestamps
+and simulated flags. It covers late queries, expired deadlines, failed
+native timers and hidden, occluded or minimized windows.
+
+```sh
+out=$(mktemp -d)
+clang++ -std=c++17 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined test_wait_deadline.cpp $(pkg-config --cflags --libs sdl3) -o "$out/deadline"
+"$out/deadline"
+```

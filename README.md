@@ -1,12 +1,12 @@
 # Super Off Road · Ultimate Mac Edition
 
-**Estável 1.3.1 · Build 181** · **Beta 1.4 · Build 189** · Apple Silicon · macOS 13 ou posterior
+**Estável 1.3.1 · Build 181** · **1.4 Beta 2 · Build 190** · Apple Silicon · macOS 13 ou posterior
 
 [Guia de atualização](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md) · [English](#english) · [Projeto original de deten](https://github.com/deten/offroad-recomp)
 
 ## Off Road Studio
 
-O [Studio 0.3](Studio/README.md) abre o jogo já instalado no Mac. O novo menu em pixel art mostra três camiões a disputar um salto em terra batida. Usa o botão da edição no rodapé para escolher entre sete edições.
+O [Studio 0.4](Studio/README.md) abre o jogo já instalado no Mac. Alterna entre **1**, **2** e **3** para comparar os perfis na animação. Prime **Espaço** para fixar a imagem. Usa o botão da edição no rodapé para escolher entre sete edições.
 
 **Arcade HD** · **CRT** · **Original**
 
@@ -17,7 +17,7 @@ O [Studio 0.3](Studio/README.md) abre o jogo já instalado no Mac. O novo menu e
 3. Prime **⌘U** ou escolhe **Procurar atualizações…**. Confirma a versão proposta antes de instalar. As builds 173 a 177 e 180 têm atualizações diretas para a 181.
 4. Depois de reiniciar, confirma **1.3.1 / 181** e escolhe a mesma edição e região para retomar o jogo.
 
-**Queres experimentar a 1.4?** Parte de uma cópia original da 181, ativa **Canal beta** e volta a procurar atualizações. A build 189 substitui a 181. Desativar o canal beta mantém a versão instalada. Para regressar à 181, fecha o jogo e repõe a cópia da aplicação estável.
+**Queres experimentar a 1.4?** Com a aplicação original da build 181 ou 189, ativa **Canal beta** e prime **⌘U**. Confirma **1.4 Beta 2 (190)** antes de instalar. A 190 usa NEON para preparar os contornos em Arcade HD. Desativar o canal beta mantém a versão instalada. Para regressar à 181, fecha o jogo e repõe a cópia da aplicação estável.
 
 Se a verificação de assinatura falhar, cancela e mantém a cópia anterior. O Sparkle trata dos ficheiros de atualização. O número **0.17.1** no rodapé identifica o motor. A opção **Code → Download ZIP** contém o código do repositório. A aplicação para Mac, as ROMs e os packs HD ficam fora deste repositório público.
 
@@ -37,7 +37,7 @@ Para comparar, escolhe **Arcade · Rev. 4**, experimenta **Fandango** em **Time 
 
 ## English
 
-**Stable 1.3.1 (181) · Optional 1.4 beta (189)** for Apple Silicon and macOS 13 or later. Back up your saves and the stable app. Leave the beta option off and press **⌘U** in the launcher. Builds 173–177 and 180 can update directly to 181. To try 189, enable the beta channel on an unmodified build 181 and check again. Leaving the channel does not downgrade the app. Quit and restore your stable app backup to go back. Cancel if verification fails.
+**Stable 1.3.1 (181) · Optional 1.4 Beta 2 (190)** for Apple Silicon and macOS 13 or later. Back up your saves and the stable app. Leave the beta option off and press **⌘U** in the launcher. Builds 173–177 and 180 can update directly to 181. To try 190, enable the beta channel on an unmodified build 181 or 189 and check again. Leaving the channel does not downgrade the app. Quit and restore your stable app backup to go back. Cancel if verification fails.
 
 [Update help](https://github.com/RetroShopPT/offroad-recomp/blob/sparkle/README.md#english) · [Offline catalogue checks for maintainers](tools/sparkle/README.md)
 

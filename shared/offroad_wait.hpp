@@ -30,8 +30,14 @@ public:
         if (enabled && window && ns > 1000000 && ns <= 1000000000 && !timer_.disabled) {
             const Uint64 start = SDL_GetTicksNS();
             const auto flags = SDL_GetWindowFlags(window);
-            if ((flags & SDL_WINDOW_INPUT_FOCUS) && !(flags & SDL_WINDOW_MINIMIZED)) {
-                const bool fired = ump_timer_wait(&timer_, 1, static_cast<int64_t>(ns - 1000000));
+            // Reading window state can straddle a scheduler stall. Charge
+            // that time to this frame, including on an SDL fallback.
+            const Uint64 spent = SDL_GetTicksNS() - start;
+            if (spent >= ns) return false;
+            const Uint64 left = ns - spent;
+            constexpr auto invisible = SDL_WINDOW_HIDDEN | SDL_WINDOW_MINIMIZED | SDL_WINDOW_OCCLUDED;
+            if ((flags & SDL_WINDOW_INPUT_FOCUS) && !(flags & invisible) && left > 1000000) {
+                const bool fired = ump_timer_wait(&timer_, 1, static_cast<int64_t>(left - 1000000));
                 const Uint64 elapsed = SDL_GetTicksNS() - start;
                 if (elapsed < ns) {
                     if (fired) {
@@ -40,6 +46,8 @@ public:
                 }
                 return fired;
             }
+            SDL_DelayPrecise(left);
+            return false;
         }
 #else
         (void)window;
