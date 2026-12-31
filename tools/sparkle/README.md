@@ -27,6 +27,6 @@ python3 -B tools/sparkle/check_catalog.py "$tmp/appcast.xml" --verify-bundle "$a
 python3 -B tools/sparkle/check_catalog.py "$tmp/appcast.xml" --verify-bundle "$app" --payload-dir "$patches" --tree "$tmp/tree.json"
 ```
 
-Set `patches` to your local delta folder. The first command verifies the catalogue only. Repeat `--payload` to verify selected files from different folders. For a release check use `--payload-dir`, which requires every listed file. Read the verified count in the output. This matrix has eight unique files, including a separate primary enclosure for the stable release. A missing, truncated or altered file fails the full check.
+Set `patches` to your local delta folder. The first command verifies the catalogue only. Repeat `--payload` to verify selected files from different folders. For a release check use `--payload-dir`, which requires every listed file. Read the verified count in the output. This matrix has nine unique files. The stable release uses six deltas and a separate primary enclosure. The beta uses two deltas and reuses the 181 → 190 delta as its primary enclosure. A missing, truncated or altered file fails the full check.
 
 Run `python3 -B -m unittest discover -s tools/sparkle -v` to include synthetic signed fixtures. The signature tests are skipped if Node.js is unavailable. Signature verification still requires independent installation tests on disposable copies, especially for unsupported source builds, interrupted downloads and rollback.

@@ -10,6 +10,8 @@ O [Studio 0.4](Studio/README.md) abre o jogo já instalado no Mac. Alterna entre
 
 **Arcade HD** · **CRT** · **Original**
 
+**Atualizar só o menu** · Nas [builds do Studio com Sparkle](StudioSparkle/README.md), prime **⌘U** no menu Studio. A primeira instalação é manual. Para atualizar o jogo, usa os passos abaixo.
+
 ## Como atualizar pelo Sparkle
 
 1. Guarda a partida. Seleciona **Abrir gravações**, fecha o jogo e faz uma cópia da pasta. Se vais testar a beta, guarda também uma cópia da aplicação estável.
